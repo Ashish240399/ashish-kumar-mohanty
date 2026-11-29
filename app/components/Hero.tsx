@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import ParticleField from "./ParticleField";
 import { profile } from "../data";
 
@@ -29,6 +29,17 @@ const shipLines = [
 ];
 
 function ShipTerminal() {
+  // lines typed so far; starts full so the server-rendered page and reduced-motion visitors see the whole run
+  const [shown, setShown] = useState(shipLines.length);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let tick = 0;
+    const id = setInterval(() => {
+      tick = (tick + 1) % (shipLines.length + 5); // type each line, then hold the finished run for a few beats
+      setShown(Math.min(tick, shipLines.length));
+    }, 700);
+    return () => clearInterval(id);
+  }, []);
   return (
     <motion.div
       initial={{ opacity: 0, x: 30 }}
@@ -46,8 +57,9 @@ function ShipTerminal() {
       </div>
       <pre className="min-h-[196px] px-5 py-4 font-mono text-[13px] leading-7">
         {shipLines.map((l, i) => (
-          <div key={i} className={`ship-line whitespace-pre ${l.c}`} style={{ animationDelay: `${i * 0.7}s` }}>
+          <div key={i} className={`whitespace-pre transition-opacity duration-200 ${l.c} ${i < shown ? "opacity-100" : "opacity-0"}`}>
             {l.t}
+            {i === shown - 1 && <span className="caret" />}
           </div>
         ))}
       </pre>

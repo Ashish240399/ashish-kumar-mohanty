@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "Freelance full-stack developer in Bengaluru, NVIDIA-certified in agentic AI. I build SaaS apps, AI agents, marketing sites and APIs with React, Next.js, Node.js and Go.",
   openGraph: {
     title: "Ashish Kumar Mohanty · Full-stack developer for hire",
-    description: "SaaS apps, AI agents, marketing sites and APIs with React, Next.js, Node.js and Go.",
+    description: "Freelance full-stack developer in Bengaluru. SaaS apps, AI agents, marketing sites and APIs with React, Next.js, Node.js and Go.",
     type: "website",
   },
   twitter: { card: "summary_large_image", creator: "@Ashish_k7797" },
