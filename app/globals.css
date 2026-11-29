@@ -129,6 +129,19 @@ body {
 .caret::after { content: "▍"; margin-left: 2px; color: var(--color-primary); animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
+/* certificate thumbnails: gentle float and a light sweep (Certs.tsx) */
+.cert-float { animation: cert-float 5s ease-in-out infinite; }
+@keyframes cert-float {
+  0%, 100% { transform: translateY(0) rotate(-1.2deg); }
+  50% { transform: translateY(-6px) rotate(1.2deg); }
+}
+.cert-shine {
+  background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.75) 50%, transparent 80%);
+  transform: skewX(-15deg);
+  animation: cert-shine 4s ease-in-out infinite;
+}
+@keyframes cert-shine { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
+
 /* 3D tilt card: --rx/--ry and sheen position set from the pointer (TiltCard.tsx) */
 .tilt {
   transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -189,8 +202,47 @@ body {
 .btn:active {
   transform: translateY(1px) scale(0.98);
 }
+/* primary buttons as frosted mint glass; on hover a light streak sweeps across and the glow grows */
+.btn-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #eafff6;
+  background: linear-gradient(135deg, rgb(111 242 194 / 0.28), rgb(92 200 255 / 0.12) 60%, rgb(111 242 194 / 0.2));
+  border: 1px solid rgb(111 242 194 / 0.5);
+  backdrop-filter: blur(14px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    inset 0 -1px 0 rgb(0 0 0 / 0.25),
+    0 8px 28px -14px rgb(111 242 194 / 0.7);
+  text-shadow: 0 1px 8px rgb(111 242 194 / 0.35);
+  transition: transform 0.25s, box-shadow 0.35s, background 0.35s, border-color 0.35s;
+}
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.5) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
 .btn-primary:hover {
-  box-shadow: 0 10px 40px -10px var(--color-primary);
+  color: #ffffff;
+  background: linear-gradient(135deg, rgb(111 242 194 / 0.42), rgb(92 200 255 / 0.22) 60%, rgb(111 242 194 / 0.32));
+  border-color: rgb(111 242 194 / 0.85);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    inset 0 -1px 0 rgb(0 0 0 / 0.25),
+    0 14px 44px -12px rgb(111 242 194 / 0.9);
+  transform: translateY(-2px);
+}
+.btn-primary:hover::before {
+  transform: translateX(130%);
+}
+.btn-primary:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }
 
 /* underline that draws */
@@ -210,7 +262,7 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .svc-bar, .svc-line, .svc-ring, .svc-skel, .svc-fill, .svc-wave, .svc-draw, .svc-appear, .svc-stage, .svc-live, .svc-spark {
+  .svc-bar, .svc-line, .svc-ring, .svc-skel, .svc-fill, .svc-wave, .svc-draw, .svc-appear, .svc-stage, .svc-live, .svc-spark, .cert-float, .cert-shine {
     animation: none;
   }
   .svc-pulse {
