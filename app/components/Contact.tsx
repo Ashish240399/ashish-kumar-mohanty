@@ -1,5 +1,6 @@
 import { profile } from "../data";
 import CopyEmail from "./CopyEmail";
+import ContactWave from "./ContactWave";
 
 const socials = [
   ["GitHub", profile.github],
@@ -13,6 +14,7 @@ export default function Contact() {
   return (
     <section id="contact" className="relative scroll-mt-24 overflow-hidden py-28 md:py-40">
       <div className="grid-ground absolute inset-0" />
+      <ContactWave />
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[800px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[140px]" />
       <div className="relative mx-auto max-w-5xl px-6 text-center md:px-10">
         <p className="hud mb-6 text-primary">Contact</p>

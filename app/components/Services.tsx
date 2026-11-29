@@ -1,5 +1,6 @@
 import { services } from "../data";
 import Heading from "./Heading";
+import Parallax from "./Parallax";
 
 export default function Services() {
   return (
@@ -9,7 +10,8 @@ export default function Services() {
         <Heading label="Services" title="What I can build" accent="for your business." />
         <ul className="grid gap-5 sm:grid-cols-2">
           {services.map((s, i) => (
-            <li key={s.title} className="spot glow-border group rounded-box border border-base-content/10 bg-base-200 p-8">
+            <li key={s.title}>
+              <Parallax speed={i % 2 ? 60 : 20} className="spot glow-border group h-full rounded-box border border-base-content/10 bg-base-200 p-8">
               <div className="flex items-start justify-between">
                 <span className="grid h-12 w-12 place-items-center rounded-xl bg-primary/10 text-2xl text-primary transition-transform duration-500 group-hover:rotate-12">
                   {s.icon}
@@ -18,6 +20,7 @@ export default function Services() {
               </div>
               <h3 className="mt-8 text-2xl font-semibold tracking-tight">{s.title}</h3>
               <p className="mt-3 max-w-md text-base-content/65">{s.text}</p>
+              </Parallax>
             </li>
           ))}
         </ul>

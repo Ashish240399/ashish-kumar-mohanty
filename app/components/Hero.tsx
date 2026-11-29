@@ -1,5 +1,6 @@
 "use client";
-import { motion } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
 import ParticleField from "./ParticleField";
 import { profile } from "../data";
 
@@ -17,14 +18,26 @@ const word = {
 };
 
 export default function Hero() {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  // content lifts and fades faster than the particle layer, which sinks: depth as the hero leaves
+  const contentY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -160]);
+  const fade = useTransform(scrollYProgress, [0, 0.8], reduce ? [1, 1] : [1, 0]);
+  const fieldY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 220]);
   return (
-    <section className="relative min-h-[100svh] overflow-hidden cursor-crosshair" aria-label="Introduction">
+    <section ref={ref} className="relative min-h-[100svh] overflow-hidden cursor-crosshair" aria-label="Introduction">
       <div className="grid-ground absolute inset-0" />
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 right-0 h-[400px] w-[600px] rounded-full bg-secondary/10 blur-[120px]" />
-      <ParticleField />
+      <motion.div style={{ y: fieldY }} className="absolute inset-0">
+        <ParticleField />
+      </motion.div>
 
-      <div className="pointer-events-none relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-between px-6 pb-12 pt-24 md:px-10 md:pb-16">
+      <motion.div
+        style={{ y: contentY, opacity: fade }}
+        className="pointer-events-none relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-between px-6 pb-12 pt-24 md:px-10 md:pb-16"
+      >
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -118,7 +131,7 @@ export default function Hero() {
             ))}
           </motion.dl>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

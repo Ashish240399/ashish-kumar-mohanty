@@ -1,14 +1,16 @@
 /* eslint-disable @next/next/no-img-element */
 import { certs } from "../data";
 import Heading from "./Heading";
+import Parallax from "./Parallax";
 
 export default function Certs() {
   return (
     <section id="certifications" className="mx-auto max-w-7xl scroll-mt-24 px-6 py-24 md:px-10 md:py-32">
       <Heading label="Certifications" title="Certified by NVIDIA in" accent="agentic AI and RAG." />
       <ul className="grid gap-8 md:grid-cols-2">
-        {certs.map((c) => (
-          <li key={c.verify} className="spot group flex flex-col overflow-hidden rounded-box border border-base-content/10 bg-base-200">
+        {certs.map((c, i) => (
+          <li key={c.verify}>
+            <Parallax speed={i % 2 ? 70 : 25} className="spot group flex h-full flex-col overflow-hidden rounded-box border border-base-content/10 bg-base-200">
             <a href={c.pdf} target="_blank" rel="noreferrer" className="block overflow-hidden bg-white p-4" aria-label={`Open the ${c.title} certificate`}>
               <img
                 src={c.image}
@@ -33,6 +35,7 @@ export default function Certs() {
                 </a>
               </div>
             </div>
+            </Parallax>
           </li>
         ))}
       </ul>

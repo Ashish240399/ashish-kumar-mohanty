@@ -2,6 +2,7 @@
 import { useEffect, useRef } from "react";
 import { projects, type Project } from "../data";
 import Heading from "./Heading";
+import Parallax from "./Parallax";
 
 const host = (u: string) => new URL(u).host;
 
@@ -47,9 +48,9 @@ export default function Work() {
       <ol className="flex flex-col gap-24 md:gap-32">
         {projects.map((p, i) => (
           <li key={p.name} className="grid items-center gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
-            <div className={i % 2 ? "lg:order-2" : ""}>
+            <Parallax speed={70} className={i % 2 ? "lg:order-2" : ""}>
               <Preview p={p} />
-            </div>
+            </Parallax>
             <div>
               <p className="hud flex items-center gap-3 text-primary">
                 <span className="text-base-content/30">0{i + 1}</span>

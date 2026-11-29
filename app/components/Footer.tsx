@@ -7,7 +7,6 @@ export default function Footer() {
         <p>
           © {profile.name} · {profile.location}
         </p>
-        <p>Built with Next.js, Tailwind CSS, daisyUI and Motion.</p>
         <a href="#main" className="draw-link inline-flex min-h-11 items-center hover:text-base-content">
           Back to top ↑
         </a>
