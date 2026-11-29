@@ -125,6 +125,10 @@ body {
 @keyframes svc-spark { from { left: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } to { left: calc(100% - 4rem); opacity: 0; } }
 .group:hover .svc-bar, .group:hover .svc-line, .group:hover .svc-ring, .group:hover .svc-fill { animation-duration: 2.4s; }
 
+/* hero terminal: lines type in one after another, hold, then the loop restarts (Hero.tsx) */
+.ship-line { animation: ship-line 7s steps(1) infinite; }
+@keyframes ship-line { 0% { opacity: 0; } 2%, 88% { opacity: 1; } 100% { opacity: 0; } }
+
 /* 3D tilt card: --rx/--ry and sheen position set from the pointer (TiltCard.tsx) */
 .tilt {
   transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -206,7 +210,7 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .svc-bar, .svc-line, .svc-ring, .svc-skel, .svc-fill, .svc-wave, .svc-draw, .svc-appear, .svc-stage, .svc-live, .svc-spark {
+  .svc-bar, .svc-line, .svc-ring, .svc-skel, .svc-fill, .svc-wave, .svc-draw, .svc-appear, .svc-stage, .svc-live, .svc-spark, .ship-line {
     animation: none;
   }
   .svc-pulse {

@@ -40,6 +40,10 @@ export default function About() {
               Next.js and Go. Today I&apos;m a full-stack developer at {profile.company} in Bengaluru, after nearly two years at SkyServe.
             </p>
             <p>
+              Since late 2024 I&apos;ve also built AI agents: CrewAI and LangChain experiments, LangGraph workflow builders and Agent
+              Creator, a visual agent builder. NVIDIA has certified me in agentic AI and RAG.
+            </p>
+            <p>
               Clients get one person who handles the interface, the API and the deploy. Clean code, clear updates, and a product that
               still works after launch.
             </p>

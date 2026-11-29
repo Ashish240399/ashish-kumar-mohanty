@@ -14,7 +14,7 @@ export default function Services() {
         <Heading label="Services" title="What I can build" accent="for your business." />
         <ul className="grid gap-5 sm:grid-cols-2">
           {services.map((s, i) => (
-            <li key={s.title}>
+            <li key={s.title} className={i === 0 ? "sm:col-span-2" : undefined}>
               <Reveal delay={i * 0.12} className="h-full">
               <Parallax speed={i % 2 ? 60 : 20} className="spot glow-border group h-full rounded-box border border-base-content/10 bg-base-200 p-6 md:p-8">
               <ServiceVisual kind={s.visual} />

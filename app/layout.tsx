@@ -9,10 +9,10 @@ const serif = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], w
 export const metadata: Metadata = {
   title: "Ashish Kumar Mohanty · Full-stack developer for hire",
   description:
-    "Freelance full-stack developer in Bengaluru. I build SaaS apps, marketing sites and APIs with React, Next.js, Node.js and Go.",
+    "Freelance full-stack developer in Bengaluru, NVIDIA-certified in agentic AI. I build SaaS apps, AI agents, marketing sites and APIs with React, Next.js, Node.js and Go.",
   openGraph: {
     title: "Ashish Kumar Mohanty · Full-stack developer for hire",
-    description: "SaaS apps, marketing sites and APIs with React, Next.js, Node.js and Go.",
+    description: "SaaS apps, AI agents, marketing sites and APIs with React, Next.js, Node.js and Go.",
     type: "website",
   },
   twitter: { card: "summary_large_image", creator: "@Ashish_k7797" },

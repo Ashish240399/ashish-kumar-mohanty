@@ -149,6 +149,12 @@ export const projects: Project[] = [
 ];
 
 export const services = [
+  {
+    title: "AI agents and LLM apps",
+    text: "Agents, RAG chatbots and visual workflow builders with LangChain, LangGraph and CrewAI, connected to OpenAI, Claude or Gemini and to your own data.",
+    icon: "✦",
+    visual: "agent" as const,
+  },
   { title: "SaaS and web apps", text: "Dashboards, portals and internal tools with auth, roles and payments, from the first screen to production.", icon: "◆", visual: "dashboard" as const },
   { title: "Marketing sites", text: "Fast Next.js sites that score well on Core Web Vitals and stay easy for your team to edit.", icon: "◎", visual: "site" as const },
   { title: "APIs and backends", text: "Node.js or Go services with SQL, Redis and queues, built to keep working when traffic grows.", icon: "⬡", visual: "api" as const },

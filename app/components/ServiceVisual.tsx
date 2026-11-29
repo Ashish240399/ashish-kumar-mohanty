@@ -1,7 +1,54 @@
 // Small looping illustrations for the Services and Process cards, so each shows what it means. Pure SVG/CSS, no JS.
 // Base styles are the finished state; the keyframes in globals.css animate into it, so reduced motion shows it still.
 
-export type VisualKind = "dashboard" | "site" | "api" | "speed" | "call" | "design" | "build" | "launch";
+export type VisualKind = "agent" | "dashboard" | "site" | "api" | "speed" | "call" | "design" | "build" | "launch";
+
+function Agent() {
+  // a question goes in, the agent fans out to its tools, an answer comes back
+  const tools = [
+    { y: 14, label: "RAG docs" },
+    { y: 61, label: "CRM API" },
+    { y: 108, label: "Memory" },
+  ];
+  const card = "fill-base-100 stroke-[color:var(--color-base-content)] [stroke-opacity:0.15]";
+  const text = "fill-[color:var(--color-base-content)] text-[12px]";
+  const toTool = (y: number) => `M232,75 L300,${y + 14}`;
+  return (
+    <svg viewBox="0 0 420 150" className="h-full w-full p-2" role="img" aria-label="An AI agent calling document search, an API and memory to answer a question">
+      <defs>
+        <radialGradient id="agentGlow">
+          <stop offset="0%" stopColor="var(--color-primary)" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0.06" />
+        </radialGradient>
+      </defs>
+      <rect x="4" y="52" width="116" height="46" rx="10" className={card} />
+      <text x="62" y="72" textAnchor="middle" className={text}>&ldquo;Refund #4821?&rdquo;</text>
+      <text x="62" y="88" textAnchor="middle" className="fill-[color:var(--color-primary)] text-[10px]">user</text>
+
+      <path d="M120,75 L168,75" stroke="var(--color-primary)" strokeOpacity="0.35" strokeWidth="1.5" strokeDasharray="3 4" fill="none" />
+      <circle cx="200" cy="75" r="32" fill="url(#agentGlow)" stroke="var(--color-primary)" strokeOpacity="0.5" />
+      <text x="200" y="73" textAnchor="middle" className="fill-[color:var(--color-primary)] text-[13px] font-semibold">Agent</text>
+      <text x="200" y="88" textAnchor="middle" className={text} opacity="0.6">LLM</text>
+
+      {tools.map((t, i) => (
+        <g key={t.label}>
+          <path d={toTool(t.y)} stroke="var(--color-accent)" strokeOpacity="0.35" strokeWidth="1.5" strokeDasharray="3 4" fill="none" />
+          <rect x="300" y={t.y} width="112" height="28" rx="8" className={card} />
+          <text x="356" y={t.y + 18} textAnchor="middle" className={text}>{t.label}</text>
+          <circle r="3.4" className="svc-pulse" fill="var(--color-accent)">
+            <animateMotion dur="1.3s" begin={`${0.5 + i * 0.25}s`} repeatCount="indefinite" path={toTool(t.y)} />
+          </circle>
+        </g>
+      ))}
+      <circle r="3.6" className="svc-pulse" fill="var(--color-primary)">
+        <animateMotion dur="1.1s" repeatCount="indefinite" path="M120,75 L168,75" />
+      </circle>
+      <text x="62" y="124" textAnchor="middle" className="svc-appear fill-[color:var(--color-secondary)] text-[11px]">
+        ✓ answered with sources
+      </text>
+    </svg>
+  );
+}
 
 function Dashboard() {
   const bars = [38, 62, 48, 80, 66, 92];
@@ -215,7 +262,7 @@ function Launch() {
   );
 }
 
-const visuals = { dashboard: Dashboard, site: Site, api: Api, speed: Speed, call: Call, design: Design, build: Build, launch: Launch };
+const visuals = { agent: Agent, dashboard: Dashboard, site: Site, api: Api, speed: Speed, call: Call, design: Design, build: Build, launch: Launch };
 
 export default function ServiceVisual({ kind }: { kind: VisualKind }) {
   const V = visuals[kind];

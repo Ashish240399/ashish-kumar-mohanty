@@ -18,6 +18,43 @@ const word = {
   }),
 };
 
+// What a project looks like from idea to production, typed out line by line on a loop (laptop and up).
+const shipLines = [
+  { c: "text-base-content/60", t: '$ ship --idea "your product"' },
+  { c: "text-primary", t: "✓ UI      Next.js + Tailwind" },
+  { c: "text-primary", t: "✓ API     Node.js / Go" },
+  { c: "text-accent", t: "✓ AI      LangGraph agent + RAG" },
+  { c: "text-primary", t: "✓ Deploy  Vercel, preview links" },
+  { c: "text-secondary font-semibold", t: "→ Live in production" },
+];
+
+function ShipTerminal() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: 30 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: 1.2, duration: 0.8 }}
+      className="pointer-events-auto hidden w-[360px] overflow-hidden rounded-box border border-base-content/10 bg-base-200/70 shadow-2xl shadow-black/40 backdrop-blur-xl lg:block"
+      aria-label="From idea to production: UI in Next.js, API in Node.js or Go, an AI agent, deployed on Vercel"
+      role="img"
+    >
+      <div className="flex items-center gap-2 border-b border-base-content/10 px-4 py-2.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-error/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-warning/70" />
+        <span className="h-2.5 w-2.5 rounded-full bg-success/70" />
+        <span className="ml-2 font-mono text-xs text-base-content/40">~/your-product</span>
+      </div>
+      <pre className="min-h-[196px] px-5 py-4 font-mono text-[13px] leading-7">
+        {shipLines.map((l, i) => (
+          <div key={i} className={`ship-line whitespace-pre ${l.c}`} style={{ animationDelay: `${i * 0.7}s` }}>
+            {l.t}
+          </div>
+        ))}
+      </pre>
+    </motion.div>
+  );
+}
+
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -51,7 +88,7 @@ export default function Hero() {
           <span className="hidden sm:inline">Click anywhere · morph</span>
         </motion.div>
 
-        <div>
+        <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
           <div>
             <h1 className="max-w-4xl text-[clamp(2.4rem,6vw,5.4rem)] font-semibold leading-[0.98] tracking-tight">
               {line1.map((w, i) => (
@@ -94,7 +131,7 @@ export default function Hero() {
                 />
               </div>
               <p className="text-lg text-base-content/70">
-                I&apos;m Ashish, a full-stack developer at {profile.company}. I build SaaS apps, marketing sites and APIs in React,
+                I&apos;m Ashish, a full-stack developer at {profile.company}. I build SaaS apps, AI agents and APIs in React,
                 Next.js, Node.js and Go, from the first screen to production.
               </p>
             </motion.div>
@@ -114,7 +151,7 @@ export default function Hero() {
               </a>
             </motion.div>
           </div>
-
+          <ShipTerminal />
         </div>
       </motion.div>
     </section>

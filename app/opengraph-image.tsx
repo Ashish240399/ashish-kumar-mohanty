@@ -21,10 +21,6 @@ export default function Image() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 24, letterSpacing: 6, color: "#6ff2c2" }}>
-          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#6ff2c2" }} />
-          OPEN FOR FREELANCE PROJECTS
-        </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.02, letterSpacing: -2 }}>Full-stack developer</div>
           <div style={{ fontSize: 84, fontWeight: 700, lineHeight: 1.02, letterSpacing: -2, color: "#6ff2c2" }}>
@@ -33,7 +29,7 @@ export default function Image() {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#9ba0ad" }}>
           <span>{profile.name}</span>
-          <span>React · Next.js · Node.js · Go</span>
+          <span>Next.js · Node.js · AI agents</span>
         </div>
       </div>
     ),
