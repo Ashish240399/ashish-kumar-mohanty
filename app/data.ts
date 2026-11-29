@@ -22,6 +22,26 @@ export const experience = [
   { role: "Full-stack web development", company: "Masai School", when: "Training" },
 ];
 
+// NVIDIA Deep Learning Institute certificates; `verify` is NVIDIA's own public page for each
+export const certs = [
+  {
+    title: "Building Agentic AI Applications with Large Language Models",
+    issuer: "NVIDIA",
+    date: "Nov 2026",
+    image: "/certs/nvidia-agentic-ai.jpg",
+    pdf: "/certs/nvidia-agentic-ai.pdf",
+    verify: "https://learn.nvidia.com/certificates?id=xw787WZVSnCIfRfQai_roA",
+  },
+  {
+    title: "Building RAG Agents with LLMs",
+    issuer: "NVIDIA",
+    date: "Nov 2026",
+    image: "/certs/nvidia-rag-agents.jpg",
+    pdf: "/certs/nvidia-rag-agents.pdf",
+    verify: "https://learn.nvidia.com/certificates?id=RyYVngIsTwCzfjvKL7cq8A",
+  },
+];
+
 export const stack = [
   { name: "React", icon: dev("react/react-original.svg") },
   { name: "Next.js", icon: dev("nextjs/nextjs-original.svg"), invert: true },
