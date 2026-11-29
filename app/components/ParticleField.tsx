@@ -21,13 +21,30 @@ export default function ParticleField() {
     const ps: P[] = [];
     const mouse = { x: -9999, y: -9999 };
 
+    // headline position inside the hero, from layout offsets so scroll transforms don't skew it
+    function headlineTop() {
+      const section = canvas!.closest("section");
+      let el = section?.querySelector("h1") as HTMLElement | null;
+      if (!section || !el) return h * 0.4;
+      let y = 0;
+      while (el && el !== section) {
+        y += el.offsetTop;
+        el = el.offsetParent as HTMLElement | null;
+      }
+      return y;
+    }
+
     function targets(text: string) {
       const off = document.createElement("canvas");
       off.width = w;
       off.height = h;
       const o = off.getContext("2d")!;
       const mobile = w < 768;
-      let size = h * (mobile ? 0.16 : 0.22);
+      // fit the word into the empty band between the top labels and the headline, so they never overlap
+      const top = mobile ? 88 : 100;
+      const bottom = Math.max(top + 60, headlineTop() - (mobile ? 16 : 28));
+      const band = bottom - top;
+      let size = band * 0.9;
       o.font = `800 ${size}px ${font}`;
       const fit = (w * (mobile ? 0.86 : 0.7)) / o.measureText(text).width;
       if (fit < 1) size *= fit;
@@ -35,7 +52,7 @@ export default function ParticleField() {
       o.textAlign = "center";
       o.textBaseline = "middle";
       o.fillStyle = "#fff";
-      o.fillText(text, w / 2, h * (mobile ? 0.24 : 0.25));
+      o.fillText(text, w / 2, top + band / 2);
       const data = o.getImageData(0, 0, w, h).data;
       let gap = mobile ? 4 : 5;
       let pts: [number, number][] = [];

@@ -27,7 +27,7 @@ export default function Hero() {
   const fade = useTransform(scrollYProgress, [0, 0.8], reduce ? [1, 1] : [1, 0]);
   const fieldY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 220]);
   return (
-    <section ref={ref} className="relative min-h-[100svh] overflow-hidden cursor-crosshair" aria-label="Introduction">
+    <section ref={ref} className="relative min-h-[max(100svh,680px)] overflow-hidden cursor-crosshair" aria-label="Introduction">
       <div className="grid-ground absolute inset-0" />
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 right-0 h-[400px] w-[600px] rounded-full bg-secondary/10 blur-[120px]" />
@@ -37,7 +37,7 @@ export default function Hero() {
 
       <motion.div
         style={{ y: contentY, opacity: fade }}
-        className="pointer-events-none relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-between px-6 pb-12 pt-24 md:px-10 md:pb-16"
+        className="pointer-events-none relative mx-auto flex min-h-[max(100svh,680px)] max-w-7xl flex-col justify-between px-6 pb-12 pt-24 md:px-10 md:pb-16"
       >
         <motion.div
           initial={{ opacity: 0 }}
@@ -49,7 +49,7 @@ export default function Hero() {
           <span className="hidden sm:inline">Click anywhere · morph</span>
         </motion.div>
 
-        <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
+        <div>
           <div>
             <h1 className="max-w-4xl text-[clamp(2.4rem,6vw,5.4rem)] font-semibold leading-[0.98] tracking-tight">
               {line1.map((w, i) => (
@@ -113,24 +113,6 @@ export default function Hero() {
             </motion.div>
           </div>
 
-          <motion.dl
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 1.2, duration: 0.8 }}
-            className="hidden gap-6 rounded-box border border-base-content/10 bg-base-200/60 p-6 backdrop-blur-xl lg:grid"
-          >
-            {[
-              [`${profile.repos}`, "public repos on GitHub"],
-              [`${profile.since}`, "shipping web apps since"],
-              ["4", "languages: TS, JS, Go, Python"],
-            ].map(([n, l]) => (
-              <div key={l}>
-                <dt className="sr-only">{l}</dt>
-                <dd className="text-3xl font-semibold tracking-tight">{n}</dd>
-                <dd className="hud mt-1 text-base-content/50">{l}</dd>
-              </div>
-            ))}
-          </motion.dl>
         </div>
       </motion.div>
     </section>
