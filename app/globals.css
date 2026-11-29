@@ -94,6 +94,37 @@ body {
   border-color: rgb(111 242 194 / 0.35);
 }
 
+/* service card loops (ServiceVisual.tsx): base styles are the end state, keyframes play into it */
+.svc-bar { animation: svc-bar 3.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; }
+@keyframes svc-bar { 0% { transform: scaleY(0); } 35%, 100% { transform: scaleY(1); } }
+.svc-line { stroke-dasharray: 1; stroke-dashoffset: 0; animation: svc-line 3.6s ease-out infinite; }
+@keyframes svc-line { 0%, 20% { stroke-dashoffset: 1; } 60%, 100% { stroke-dashoffset: 0; } }
+.svc-ring { stroke-dasharray: 1; stroke-dashoffset: 0; animation: svc-ring 3.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; }
+@keyframes svc-ring { 0%, 15% { stroke-dashoffset: 1; } 65%, 100% { stroke-dashoffset: 0; } }
+.svc-skel {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.06) 0%, rgb(111 242 194 / 0.25) 50%, rgb(255 255 255 / 0.06) 100%) 0 0 / 200% 100%;
+  animation: svc-skel 1.8s linear infinite;
+}
+@keyframes svc-skel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.svc-fill { transform-origin: left; animation: svc-fill 3.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; }
+@keyframes svc-fill { 0%, 10% { transform: scaleX(0); } 45%, 100% { transform: scaleX(1); } }
+.svc-wave { animation: svc-wave 0.9s ease-in-out infinite alternate; transform-origin: center; }
+@keyframes svc-wave { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+.svc-draw { stroke-dasharray: 1; stroke-dashoffset: 0; animation: svc-draw 3.6s ease-out infinite; }
+@keyframes svc-draw { 0%, 5% { stroke-dashoffset: 1; } 40%, 100% { stroke-dashoffset: 0; } }
+.svc-appear { animation: svc-appear 3.6s ease-out infinite; }
+@keyframes svc-appear { 0%, 40% { opacity: 0; } 55%, 100% { opacity: 1; } }
+.svc-stage { border-color: var(--color-primary); color: var(--color-primary); background: rgb(111 242 194 / 0.12); animation: svc-stage 3.6s ease-out infinite; }
+@keyframes svc-stage {
+  0%, 8% { border-color: rgb(255 255 255 / 0.15); color: rgb(255 255 255 / 0.4); background: transparent; }
+  22%, 100% { border-color: var(--color-primary); color: var(--color-primary); background: rgb(111 242 194 / 0.12); }
+}
+.svc-live { box-shadow: 0 0 24px -4px var(--color-primary); animation: svc-live 3.6s ease-out infinite; }
+@keyframes svc-live { 0%, 55% { opacity: 0.15; transform: scale(0.9); box-shadow: none; } 70%, 100% { opacity: 1; transform: scale(1); } }
+.svc-spark { left: 0; animation: svc-spark 4s ease-in-out infinite; }
+@keyframes svc-spark { from { left: 0; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } to { left: calc(100% - 4rem); opacity: 0; } }
+.group:hover .svc-bar, .group:hover .svc-line, .group:hover .svc-ring, .group:hover .svc-fill { animation-duration: 2.4s; }
+
 /* 3D tilt card: --rx/--ry and sheen position set from the pointer (TiltCard.tsx) */
 .tilt {
   transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
@@ -195,6 +226,12 @@ body {
   }
   .marquee {
     animation: none;
+  }
+  .svc-bar, .svc-line, .svc-ring, .svc-skel, .svc-fill, .svc-wave, .svc-draw, .svc-appear, .svc-stage, .svc-live, .svc-spark {
+    animation: none;
+  }
+  .svc-pulse {
+    display: none;
   }
   html {
     scroll-behavior: auto;

@@ -34,10 +34,10 @@ export default function About() {
           <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-primary/25 via-accent/10 to-secondary/25 blur-2xl" />
           <div className="glow-border relative overflow-hidden rounded-[2rem] border border-base-content/10 bg-base-200 p-3">
             <img
-              src="https://avatars.githubusercontent.com/u/97455745?v=4"
+              src="/me-photo.jpg"
               alt="Ashish Kumar Mohanty"
-              width={460}
-              height={460}
+              width={920}
+              height={920}
               className="aspect-square w-full rounded-[1.5rem] object-cover transition-transform duration-700 hover:scale-[1.03]"
             />
             <div className="flex items-center justify-between px-2 pb-1 pt-4">

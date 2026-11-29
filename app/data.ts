@@ -149,15 +149,15 @@ export const projects: Project[] = [
 ];
 
 export const services = [
-  { title: "SaaS and web apps", text: "Dashboards, portals and internal tools with auth, roles and payments, from the first screen to production.", icon: "◆" },
-  { title: "Marketing sites", text: "Fast Next.js sites that score well on Core Web Vitals and stay easy for your team to edit.", icon: "◎" },
-  { title: "APIs and backends", text: "Node.js or Go services with SQL, Redis and queues, built to keep working when traffic grows.", icon: "⬡" },
-  { title: "Rescue and refactor", text: "Slow or fragile React codebase? I find the bottlenecks, fix them and leave it tested.", icon: "↻" },
+  { title: "SaaS and web apps", text: "Dashboards, portals and internal tools with auth, roles and payments, from the first screen to production.", icon: "◆", visual: "dashboard" as const },
+  { title: "Marketing sites", text: "Fast Next.js sites that score well on Core Web Vitals and stay easy for your team to edit.", icon: "◎", visual: "site" as const },
+  { title: "APIs and backends", text: "Node.js or Go services with SQL, Redis and queues, built to keep working when traffic grows.", icon: "⬡", visual: "api" as const },
+  { title: "Rescue and refactor", text: "Slow or fragile React codebase? I find the bottlenecks, fix them and leave it tested.", icon: "↻", visual: "speed" as const },
 ];
 
 export const steps = [
-  { step: "01", title: "Call", text: "A short call to learn what you need and who it is for. You get a written scope and a quote." },
-  { step: "02", title: "Design", text: "Wireframes and a clickable prototype, so you see the product before production code." },
-  { step: "03", title: "Build", text: "Regular demos on a live preview link, so you see every change as it lands." },
-  { step: "04", title: "Launch", text: "Deployed, monitored and handed over with docs your team can follow." },
+  { step: "01", title: "Call", text: "A short call to learn what you need and who it is for. You get a written scope and a quote.", visual: "call" as const },
+  { step: "02", title: "Design", text: "Wireframes and a clickable prototype, so you see the product before production code.", visual: "design" as const },
+  { step: "03", title: "Build", text: "Regular demos on a live preview link, so you see every change as it lands.", visual: "build" as const },
+  { step: "04", title: "Launch", text: "Deployed, monitored and handed over with docs your team can follow.", visual: "launch" as const },
 ];
