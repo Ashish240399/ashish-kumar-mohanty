@@ -1,0 +1,216 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: false;
+}
+@plugin "daisyui/theme" {
+  name: "night-forge";
+  default: true;
+  color-scheme: dark;
+  --color-base-100: #050508;
+  --color-base-200: #0b0c11;
+  --color-base-300: #14161d;
+  --color-base-content: #e9ebf0;
+  --color-primary: #6ff2c2;
+  --color-primary-content: #03150e;
+  --color-secondary: #ffb547;
+  --color-secondary-content: #1d1200;
+  --color-accent: #5cc8ff;
+  --color-accent-content: #00131d;
+  --color-neutral: #1b1d25;
+  --color-neutral-content: #c9ccd6;
+  --color-info: #5cc8ff;
+  --color-success: #6ff2c2;
+  --color-warning: #ffb547;
+  --color-error: #ff6b6b;
+  --radius-box: 1.25rem;
+  --radius-field: 0.75rem;
+  --radius-selector: 2rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-serif);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+::selection {
+  background: var(--color-primary);
+  color: var(--color-primary-content);
+}
+
+/* HUD label, console-style UI */
+.hud {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--color-primary) 10%, var(--color-accent) 50%, var(--color-secondary) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.grid-ground {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* spotlight card: --mx/--my set from pointer */
+.spot {
+  position: relative;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s;
+}
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.35s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(111 242 194 / 0.12), transparent 60%);
+}
+.spot:hover::before {
+  opacity: 1;
+}
+.spot:hover {
+  transform: translateY(-2px);
+  border-color: rgb(111 242 194 / 0.35);
+}
+
+/* rotating gradient border */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.glow-border::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--angle), transparent 60%, var(--color-primary), var(--color-secondary), transparent 90%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin-angle 4s linear infinite;
+  opacity: 0.2;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.glow-border:hover::after {
+  opacity: 1;
+}
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* marquee */
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 40s linear infinite;
+}
+.marquee.reverse {
+  animation-direction: reverse;
+}
+.marquee-wrap:hover .marquee {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* code lines type in, one cycle every 3.6s; hover restarts it */
+.code-line {
+  opacity: 0;
+  animation: code-in 3.6s steps(1) infinite;
+  animation-delay: calc(var(--i) * 0.4s);
+}
+.group:hover .code-line {
+  animation-name: code-in-b;
+}
+@keyframes code-in {
+  0% { opacity: 0; }
+  1% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes code-in-b {
+  0% { opacity: 0; }
+  1% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.caret::after {
+  content: "▍";
+  animation: blink 1s steps(1) infinite;
+  color: var(--color-primary);
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* buttons step on hover, press on click */
+.btn {
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+.btn-primary:hover {
+  box-shadow: 0 10px 40px -10px var(--color-primary);
+}
+
+/* underline that draws */
+.draw-link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.3s;
+}
+.draw-link:hover {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .code-line {
+    opacity: 1;
+    animation: none;
+  }
+  .marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

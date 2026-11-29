@@ -1,0 +1,124 @@
+"use client";
+import { motion } from "motion/react";
+import ParticleField from "./ParticleField";
+import { profile } from "../data";
+
+const line1 = ["Full-stack", "developer", "for", "founders"];
+const line2 = ["who", "need", "it"];
+
+const word = {
+  hidden: { opacity: 0, y: 40, filter: "blur(12px)" },
+  show: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { delay: 0.3 + i * 0.07, duration: 0.8, ease: [0.2, 0.8, 0.2, 1] as const },
+  }),
+};
+
+export default function Hero() {
+  return (
+    <section className="relative min-h-[100svh] overflow-hidden cursor-crosshair" aria-label="Introduction">
+      <div className="grid-ground absolute inset-0" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]" />
+      <div className="pointer-events-none absolute bottom-0 right-0 h-[400px] w-[600px] rounded-full bg-secondary/10 blur-[120px]" />
+      <ParticleField />
+
+      <div className="pointer-events-none relative mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-between px-6 pb-12 pt-24 md:px-10 md:pb-16">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2 }}
+          className="hud flex justify-between text-base-content/50"
+        >
+          <span>{profile.location}</span>
+          <span className="hidden sm:inline">Click anywhere · morph</span>
+        </motion.div>
+
+        <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
+          <div>
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="hud mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-2 text-primary backdrop-blur"
+            >
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+              </span>
+              Open for freelance projects
+            </motion.div>
+
+            <h1 className="max-w-4xl text-[clamp(2.4rem,6vw,5.4rem)] font-semibold leading-[0.98] tracking-tight">
+              {line1.map((w, i) => (
+                <motion.span key={w} custom={i} variants={word} initial="hidden" animate="show" className="mr-[0.25em] inline-block">
+                  {w}
+                </motion.span>
+              ))}
+              <br className="hidden md:block" />
+              {line2.map((w, i) => (
+                <motion.span key={w} custom={i + 4} variants={word} initial="hidden" animate="show" className="mr-[0.25em] inline-block">
+                  {w}
+                </motion.span>
+              ))}
+              <motion.span
+                custom={7}
+                variants={word}
+                initial="hidden"
+                animate="show"
+                className="text-gradient inline-block pr-2 font-[family-name:var(--font-serif)] font-normal italic"
+              >
+                shipped.
+              </motion.span>
+            </h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.9, duration: 0.7 }}
+              className="mt-6 max-w-xl text-lg text-base-content/70"
+            >
+              I&apos;m Ashish, a developer at {profile.company}. I build SaaS apps, marketing sites and APIs in React, Next.js,
+              Node.js and Go, from the first screen to production.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.05, duration: 0.7 }}
+              className="pointer-events-auto mt-8 flex flex-col gap-3 sm:flex-row"
+            >
+              <a href="#contact" className="btn btn-primary btn-lg rounded-full px-8">
+                Start a project
+                <span aria-hidden>→</span>
+              </a>
+              <a href="#work" className="btn btn-ghost btn-lg rounded-full border border-base-content/15 px-8 backdrop-blur">
+                See my work
+              </a>
+            </motion.div>
+          </div>
+
+          <motion.dl
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 1.2, duration: 0.8 }}
+            className="hidden gap-6 rounded-box border border-base-content/10 bg-base-200/60 p-6 backdrop-blur-xl lg:grid"
+          >
+            {[
+              [`${profile.repos}`, "public repos on GitHub"],
+              [`${profile.since}`, "shipping web apps since"],
+              ["4", "languages: TS, JS, Go, Python"],
+            ].map(([n, l]) => (
+              <div key={l}>
+                <dt className="sr-only">{l}</dt>
+                <dd className="text-3xl font-semibold tracking-tight">{n}</dd>
+                <dd className="hud mt-1 text-base-content/50">{l}</dd>
+              </div>
+            ))}
+          </motion.dl>
+        </div>
+      </div>
+    </section>
+  );
+}
