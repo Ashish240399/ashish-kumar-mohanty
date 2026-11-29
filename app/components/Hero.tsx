@@ -79,7 +79,7 @@ export default function Hero() {
               transition={{ delay: 0.9, duration: 0.7 }}
               className="mt-6 max-w-xl text-lg text-base-content/70"
             >
-              I&apos;m Ashish, a developer at {profile.company}. I build SaaS apps, marketing sites and APIs in React, Next.js,
+              I&apos;m Ashish, a full-stack developer at {profile.company}. I build SaaS apps, marketing sites and APIs in React, Next.js,
               Node.js and Go, from the first screen to production.
             </motion.p>
 

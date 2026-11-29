@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { animate, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { profile, stack } from "../data";
+import { experience, profile, stack } from "../data";
 import Heading from "./Heading";
 
 function Count({ to }: { to: number }) {
@@ -54,13 +54,26 @@ export default function About() {
           <div className="space-y-4 text-lg text-base-content/70">
             <p>
               I&apos;ve been building for the web since {profile.since}, starting with the MERN stack and moving into TypeScript,
-              Next.js and Go. Today I work as a developer at {profile.company} in Bengaluru.
+              Next.js and Go. Today I&apos;m a full-stack developer at {profile.company} in Bengaluru, after nearly two years at SkyServe.
             </p>
             <p>
               Clients get one person who handles the interface, the API and the deploy. Clean code, clear updates, and a product that
               still works after launch.
             </p>
           </div>
+          <ol className="mt-8 border-l border-base-content/10" aria-label="Experience">
+            {experience.map((e) => (
+              <li key={e.company} className="relative pb-5 pl-6 last:pb-0">
+                <span
+                  className={`absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full ${e.now ? "bg-primary shadow-[0_0_12px_var(--color-primary)]" : "bg-base-content/30"}`}
+                />
+                <p className="font-medium">
+                  {e.role} <span className="text-base-content/50">· {e.company}</span>
+                </p>
+                <p className="hud mt-1 text-base-content/40">{e.when}</p>
+              </li>
+            ))}
+          </ol>
           <dl className="mt-10 grid grid-cols-3 gap-4">
             {stats.map((s) => (
               <div key={s.l} className="rounded-box border border-base-content/10 bg-base-200 p-5">

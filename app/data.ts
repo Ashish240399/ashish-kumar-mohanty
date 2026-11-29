@@ -1,9 +1,8 @@
 // All facts below come from the public GitHub profile github.com/Ashish240399 and its repos.
 export const profile = {
   name: "Ashish Kumar Mohanty",
-  short: "Ashish",
   role: "Full-stack developer",
-  company: "SkyServe.ai",
+  company: "NxtGen Cloud Technologies",
   location: "Bengaluru, India",
   email: "ashishkumarmohanty7797@gmail.com",
   github: "https://github.com/Ashish240399",
@@ -15,6 +14,13 @@ export const profile = {
 };
 
 const dev = (p: string) => `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${p}`;
+
+// From LinkedIn
+export const experience = [
+  { role: "Full Stack Developer", company: "NxtGen Cloud Technologies", when: "Aug 2024 – now", now: true },
+  { role: "Software Developer", company: "SkyServe", when: "Sep 2022 – Jun 2024" },
+  { role: "Full-stack web development", company: "Masai School", when: "Training" },
+];
 
 export const stack = [
   { name: "React", icon: dev("react/react-original.svg") },
