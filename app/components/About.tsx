@@ -26,19 +26,10 @@ export default function About() {
     { n: stack.length, l: "Tools in daily use" },
   ];
   return (
-    <section id="about" className="relative scroll-mt-24 overflow-hidden bg-base-200/40 py-24 md:py-32">
+    <section id="about" className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-transparent via-base-200/50 to-transparent py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 md:px-10 lg:grid-cols-[0.9fr_1.1fr]">
         <Parallax speed={60} className="relative mx-auto w-full max-w-md">
           <SkillsOrbit />
-          <div className="mt-6 flex items-center justify-between gap-4 rounded-box border border-base-content/10 bg-base-200/80 px-5 py-4 backdrop-blur">
-            <div>
-              <p className="font-semibold">{profile.name}</p>
-              <p className="text-sm text-base-content/50">
-                {profile.role} · {profile.company}
-              </p>
-            </div>
-            <span className="badge badge-primary badge-outline">Available</span>
-          </div>
         </Parallax>
 
         <div>

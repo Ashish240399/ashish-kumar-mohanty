@@ -175,24 +175,6 @@ body {
   }
 }
 
-/* marquee */
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 40s linear infinite;
-}
-.marquee.reverse {
-  animation-direction: reverse;
-}
-.marquee-wrap:hover .marquee {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* buttons step on hover, press on click */
 .btn {
   transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
@@ -223,9 +205,6 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-  .marquee {
-    animation: none;
   }
   .svc-bar, .svc-line, .svc-ring, .svc-skel, .svc-fill, .svc-wave, .svc-draw, .svc-appear, .svc-stage, .svc-live, .svc-spark {
     animation: none;

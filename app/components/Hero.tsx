@@ -34,6 +34,8 @@ export default function Hero() {
       <motion.div style={{ y: fieldY }} className="absolute inset-0">
         <ParticleField />
       </motion.div>
+      {/* fade the particles, grid and glows into the page so the hero has no hard bottom edge */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent via-base-100/70 to-base-100" />
 
       <motion.div
         style={{ y: contentY, opacity: fade }}

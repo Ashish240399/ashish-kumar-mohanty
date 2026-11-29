@@ -7,7 +7,7 @@ import Reveal from "./Reveal";
 
 export default function Services() {
   return (
-    <section id="services" className="relative scroll-mt-24 overflow-hidden bg-base-200/40 py-24 md:py-32">
+    <section id="services" className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-transparent via-base-200/50 to-transparent py-24 md:py-32">
       <div className="pointer-events-none absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
       <ServicesGlobe className="absolute -right-24 top-10 h-[420px] w-[420px] opacity-40 md:-right-10 md:h-[600px] md:w-[600px] md:opacity-90 lg:right-0" />
       <div className="relative mx-auto max-w-7xl px-6 md:px-10">
