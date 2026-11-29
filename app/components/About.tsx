@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { experience, profile, stack } from "../data";
 import Heading from "./Heading";
 import Parallax from "./Parallax";
+import AboutOrbits from "./AboutOrbits";
 
 function Count({ to }: { to: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -29,6 +30,7 @@ export default function About() {
     <section id="about" className="relative scroll-mt-24 overflow-hidden bg-base-200/40 py-24 md:py-32">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 md:px-10 lg:grid-cols-[0.9fr_1.1fr]">
         <Parallax speed={60} className="relative mx-auto w-full max-w-sm">
+          <AboutOrbits className="absolute -inset-20 md:-inset-28" />
           <div className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-primary/25 via-accent/10 to-secondary/25 blur-2xl" />
           <div className="glow-border relative overflow-hidden rounded-[2rem] border border-base-content/10 bg-base-200 p-3">
             <img

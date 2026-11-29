@@ -94,6 +94,26 @@ body {
   border-color: rgb(111 242 194 / 0.35);
 }
 
+/* 3D tilt card: --rx/--ry and sheen position set from the pointer (TiltCard.tsx) */
+.tilt {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s;
+  will-change: transform;
+}
+.tilt:hover {
+  transition-duration: 0.12s, 0.35s;
+  border-color: rgb(111 242 194 / 0.35);
+}
+.tilt-glare {
+  background: radial-gradient(480px circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / 0.22), transparent 45%);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tilt:hover .tilt-glare {
+  opacity: 1;
+}
+
 /* rotating gradient border */
 @property --angle {
   syntax: "<angle>";

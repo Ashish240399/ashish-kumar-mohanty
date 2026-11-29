@@ -2,6 +2,7 @@
 import { certs } from "../data";
 import Heading from "./Heading";
 import Parallax from "./Parallax";
+import TiltCard from "./TiltCard";
 
 export default function Certs() {
   return (
@@ -10,7 +11,8 @@ export default function Certs() {
       <ul className="grid gap-8 md:grid-cols-2">
         {certs.map((c, i) => (
           <li key={c.verify}>
-            <Parallax speed={i % 2 ? 70 : 25} className="spot group flex h-full flex-col overflow-hidden rounded-box border border-base-content/10 bg-base-200">
+            <Parallax speed={i % 2 ? 70 : 25} className="h-full">
+            <TiltCard className="group flex flex-col overflow-hidden rounded-box border border-base-content/10 bg-base-200">
             <a href={c.pdf} target="_blank" rel="noreferrer" className="block overflow-hidden bg-white p-4" aria-label={`Open the ${c.title} certificate`}>
               <img
                 src={c.image}
@@ -35,6 +37,7 @@ export default function Certs() {
                 </a>
               </div>
             </div>
+            </TiltCard>
             </Parallax>
           </li>
         ))}

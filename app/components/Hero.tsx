@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import ParticleField from "./ParticleField";
@@ -50,19 +51,6 @@ export default function Hero() {
 
         <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
           <div>
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="hud mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/5 px-4 py-2 text-primary backdrop-blur"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-              </span>
-              Open for freelance projects
-            </motion.div>
-
             <h1 className="max-w-4xl text-[clamp(2.4rem,6vw,5.4rem)] font-semibold leading-[0.98] tracking-tight">
               {line1.map((w, i) => (
                 <motion.span key={w} custom={i} variants={word} initial="hidden" animate="show" className="mr-[0.25em] inline-block">
@@ -86,15 +74,28 @@ export default function Hero() {
               </motion.span>
             </h1>
 
-            <motion.p
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.9, duration: 0.7 }}
-              className="mt-6 max-w-xl text-lg text-base-content/70"
+              className="mt-7 flex max-w-2xl items-center gap-5"
             >
-              I&apos;m Ashish, a full-stack developer at {profile.company}. I build SaaS apps, marketing sites and APIs in React, Next.js,
-              Node.js and Go, from the first screen to production.
-            </motion.p>
+              {/* cut-out photo rising out of a glowing disc: the clip keeps the bottom round and lets the head clear the top */}
+              <div className="relative h-20 w-20 shrink-0 md:h-24 md:w-24">
+                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/60 via-accent/40 to-secondary/50 ring-1 ring-primary/40 shadow-[0_0_40px_-8px_var(--color-primary)]" />
+                <img
+                  src="/me.png"
+                  alt={profile.name}
+                  width={320}
+                  height={320}
+                  className="absolute bottom-0 left-1/2 h-[128%] w-auto max-w-none -translate-x-1/2 [clip-path:inset(-40%_0_0_0_round_0_0_9999px_9999px)]"
+                />
+              </div>
+              <p className="text-lg text-base-content/70">
+                I&apos;m Ashish, a full-stack developer at {profile.company}. I build SaaS apps, marketing sites and APIs in React,
+                Next.js, Node.js and Go, from the first screen to production.
+              </p>
+            </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
