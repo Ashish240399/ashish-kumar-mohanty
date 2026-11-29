@@ -142,36 +142,6 @@ body {
   }
 }
 
-/* code lines type in, one cycle every 3.6s; hover restarts it */
-.code-line {
-  opacity: 0;
-  animation: code-in 3.6s steps(1) infinite;
-  animation-delay: calc(var(--i) * 0.4s);
-}
-.group:hover .code-line {
-  animation-name: code-in-b;
-}
-@keyframes code-in {
-  0% { opacity: 0; }
-  1% { opacity: 1; }
-  92% { opacity: 1; }
-  100% { opacity: 0; }
-}
-@keyframes code-in-b {
-  0% { opacity: 0; }
-  1% { opacity: 1; }
-  92% { opacity: 1; }
-  100% { opacity: 0; }
-}
-.caret::after {
-  content: "▍";
-  animation: blink 1s steps(1) infinite;
-  color: var(--color-primary);
-}
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
 /* buttons step on hover, press on click */
 .btn {
   transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
@@ -202,10 +172,6 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-  .code-line {
-    opacity: 1;
-    animation: none;
   }
   .marquee {
     animation: none;

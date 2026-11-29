@@ -21,6 +21,11 @@ export default function Nav() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    // the menu only exists below md; widening the screen must also release the scroll lock
+    const wide = matchMedia("(min-width: 768px)");
+    const close = () => wide.matches && setOpen(false);
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
   }, [open]);
 
   return (
