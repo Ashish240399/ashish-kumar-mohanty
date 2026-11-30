@@ -22,11 +22,11 @@ export default function ParticleField() {
     const mouse = { x: -9999, y: -9999 };
 
     // headline position inside the hero, from layout offsets so scroll transforms don't skew it
-    function headlineTop() {
+    function topIn(selector: string, fallback: number, bottomEdge = false) {
       const section = canvas!.closest("section");
-      let el = section?.querySelector("h1") as HTMLElement | null;
-      if (!section || !el) return h * 0.4;
-      let y = 0;
+      let el = section?.querySelector(selector) as HTMLElement | null;
+      if (!section || !el) return fallback;
+      let y = bottomEdge ? el.offsetHeight : 0;
       while (el && el !== section) {
         y += el.offsetTop;
         el = el.offsetParent as HTMLElement | null;
@@ -41,8 +41,8 @@ export default function ParticleField() {
       const o = off.getContext("2d")!;
       const mobile = w < 768;
       // fit the word into the empty band between the top labels and the headline, so they never overlap
-      const top = mobile ? 88 : 100;
-      const bottom = Math.max(top + 60, headlineTop() - (mobile ? 16 : 28));
+      const top = topIn(".hud", mobile ? 88 : 100, true) + (mobile ? 12 : 20);
+      const bottom = Math.max(top + 60, topIn("h1", h * 0.4) - (mobile ? 16 : 28));
       const band = bottom - top;
       let size = band * 0.9;
       o.font = `800 ${size}px ${font}`;

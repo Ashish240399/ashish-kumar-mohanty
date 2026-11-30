@@ -100,7 +100,8 @@ export default function Hero() {
           <span className="hidden sm:inline">Click anywhere · morph</span>
         </motion.div>
 
-        <div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]">
+        {/* mt keeps room for the particle word between the label and the headline on short screens */}
+        <div className="mt-28 grid items-end gap-10 lg:grid-cols-[1fr_auto]">
           <div>
             <h1 className="max-w-4xl text-[clamp(2.4rem,6vw,5.4rem)] font-semibold leading-[0.98] tracking-tight">
               {line1.map((w, i) => (
