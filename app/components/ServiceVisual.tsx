@@ -1,5 +1,5 @@
 // Small looping illustrations for the Services and Process cards, so each shows what it means. Pure SVG/CSS, no JS.
-// Base styles are the finished state; the keyframes in globals.css animate into it, so reduced motion shows it still.
+// Base styles are the finished state for the keyframes in globals.css.
 
 export type VisualKind = "agent" | "dashboard" | "site" | "api" | "speed" | "call" | "design" | "build" | "launch";
 

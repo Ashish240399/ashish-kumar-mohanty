@@ -15,7 +15,6 @@ export default function ParticleField() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const font = getComputedStyle(document.body).fontFamily;
     let w = 0, h = 0, raf = 0, visible = true, word = 0, timer = 0;
     const ps: P[] = [];
@@ -88,13 +87,10 @@ export default function ParticleField() {
       });
     }
 
-    function draw(clear = false) {
-      if (clear) ctx!.clearRect(0, 0, w, h);
-      else {
-        ctx!.globalCompositeOperation = "destination-out";
-        ctx!.fillStyle = "rgba(0,0,0,0.32)";
-        ctx!.fillRect(0, 0, w, h);
-      }
+    function draw() {
+      ctx!.globalCompositeOperation = "destination-out";
+      ctx!.fillStyle = "rgba(0,0,0,0.32)";
+      ctx!.fillRect(0, 0, w, h);
       ctx!.globalCompositeOperation = "lighter";
       for (let c = 0; c < 3; c++) {
         ctx!.fillStyle = COLORS[c];
@@ -118,13 +114,6 @@ export default function ParticleField() {
       canvas!.height = h * dpr;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       setWord(word);
-      if (reduce) {
-        ps.forEach((p) => {
-          p.x = p.tx;
-          p.y = p.ty;
-        });
-        draw(true);
-      }
     }
 
     function step() {
@@ -168,7 +157,6 @@ export default function ParticleField() {
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
     resize();
-    if (reduce) return () => ro.disconnect();
 
     hero.addEventListener("pointermove", onMove);
     hero.addEventListener("pointerleave", onLeave);

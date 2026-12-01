@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import ParticleField from "./ParticleField";
 import { profile } from "../data";
@@ -29,10 +29,9 @@ const shipLines = [
 ];
 
 function ShipTerminal() {
-  // lines typed so far; starts full so the server-rendered page and reduced-motion visitors see the whole run
+  // Start full so the server-rendered page shows the whole run before the loop starts.
   const [shown, setShown] = useState(shipLines.length);
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let tick = 0;
     const id = setInterval(() => {
       tick = (tick + 1) % (shipLines.length + 5); // type each line, then hold the finished run for a few beats
@@ -69,12 +68,11 @@ function ShipTerminal() {
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   // content lifts and fades faster than the particle layer, which sinks: depth as the hero leaves
-  const contentY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -160]);
-  const fade = useTransform(scrollYProgress, [0, 0.8], reduce ? [1, 1] : [1, 0]);
-  const fieldY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 220]);
+  const contentY = useTransform(scrollYProgress, [0, 1], [0, -160]);
+  const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  const fieldY = useTransform(scrollYProgress, [0, 1], [0, 220]);
   return (
     <section ref={ref} className="relative min-h-[max(100svh,680px)] overflow-hidden cursor-crosshair" aria-label="Introduction">
       <div className="grid-ground absolute inset-0" />

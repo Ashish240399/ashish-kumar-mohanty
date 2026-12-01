@@ -5,7 +5,7 @@ import { stack } from "../data";
 import AboutOrbits from "./AboutOrbits";
 
 // Tech logos circling a glowing core on two tilted rings. Each chip's size, opacity and stacking follow its depth,
-// so the flat DOM reads as 3D while logos stay crisp. Pauses off screen and on hover; still under reduced motion.
+// so the flat DOM reads as 3D while logos stay crisp. Pauses off screen and on hover.
 const rings = [
   { items: stack.slice(0, 7), r: 0.27, speed: 0.3 },
   { items: stack.slice(7), r: 0.43, speed: -0.18 },
@@ -18,7 +18,6 @@ export default function SkillsOrbit() {
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0, visible = false, paused = false, t = 0, last = 0;
 
     const place = () => {
@@ -48,7 +47,6 @@ export default function SkillsOrbit() {
     };
 
     place();
-    if (reduce) return;
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
       if (visible && !raf) {

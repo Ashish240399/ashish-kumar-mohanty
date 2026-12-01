@@ -11,7 +11,7 @@ function Preview({ p }: { p: Project }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
-    if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!v) return;
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.4 });
     io.observe(v);
     return () => io.disconnect();

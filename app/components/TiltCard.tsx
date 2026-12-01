@@ -1,16 +1,15 @@
 "use client";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useRef } from "react";
 
 // A card that turns in 3D toward the pointer with a sliding sheen, and flips into place once when it first scrolls in.
 // CSS 3D, not WebGL, so text stays sharp and links stay clickable.
 export default function TiltCard({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
 
   const move = (e: React.PointerEvent) => {
     const el = ref.current;
-    if (!el || reduce) return;
+    if (!el) return;
     const r = el.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
     el.style.setProperty("--rx", `${(-y * 12).toFixed(2)}deg`);
@@ -25,7 +24,7 @@ export default function TiltCard({ children, className = "" }: { children: React
 
   return (
     <motion.div
-      initial={reduce ? false : { rotateY: -75, rotateX: 8 }}
+      initial={{ rotateY: -75, rotateX: 8 }}
       whileInView={{ rotateY: 0, rotateX: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 1.1, ease: [0.2, 0.8, 0.2, 1] }}

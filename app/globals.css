@@ -253,22 +253,3 @@ body {
 .draw-link:hover {
   background-size: 100% 1px;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .svc-bar, .svc-line, .svc-ring, .svc-skel, .svc-fill, .svc-wave, .svc-draw, .svc-appear, .svc-stage, .svc-live, .svc-spark, .cert-float, .cert-shine {
-    animation: none;
-  }
-  .svc-pulse {
-    display: none;
-  }
-  html {
-    scroll-behavior: auto;
-  }
-}

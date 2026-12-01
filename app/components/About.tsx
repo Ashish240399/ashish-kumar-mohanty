@@ -11,7 +11,7 @@ function Count({ to }: { to: number }) {
   const inView = useInView(ref, { once: true });
   const [v, setV] = useState(to);
   useEffect(() => {
-    if (!inView || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!inView) return;
     const c = animate(0, to, { duration: 1.6, ease: "easeOut", onUpdate: (n) => setV(Math.round(n)) });
     return () => c.stop();
   }, [inView, to]);
